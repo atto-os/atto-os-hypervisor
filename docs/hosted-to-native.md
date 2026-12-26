@@ -1,7 +1,15 @@
-# KVM guest and native transition
+# Plan the transition from Linux hosting to a bootable AttoOS kernel
 
-Status: proposal for review; not an implementation or qualification claim.
+Draft for review · [AttoOS design proposal](https://github.com/atto-os/.github/pull/5)
 
-Prototype a bootable guest with own page tables, privileged domain switching, interrupt handling and VirtIO. Run real AOT Atto actors in multiple protected TenantVMs. KVM is a development target, not a requirement for native AttoOS. Test hostile guest access and domain faults; distinguish guest kernel from host VMM.
+The first target is a Linux application hosting OresVM. The next is an independent AttoOS guest kernel. The Linux host runs a VMM using KVM. The guest kernel is the component we port to physical machines. The VMM stays on the host.
 
-Canonical vision: https://github.com/atto-os/.github/pull/5
+## Milestones
+
+1. Capture a Linux baseline with two TenantVMs, an AOT actor in each, a denied cross-domain read and a successful authorized message. Record the isolation mechanism.
+2. Boot a freestanding guest with a serial console, memory map, exception handlers and timer. Run one unprivileged AOT actor. Require a timer interrupt followed by a clean return to guest code.
+3. Give two guest domains separate mappings. A forbidden access must fault within the offending domain while the other actor completes its next turn. Repeat with multiple virtual CPUs. One outer VM boundary alone cannot establish this result.
+4. Add VirtIO storage and networking. Exercise cancellation and restart with pending I/O. Compare decisions and visible effects against the hosted baseline.
+5. Boot the same kernel core through a native boot adapter. Requalify interrupts, page protection, DMA and device reset on named hardware. Keep the hosted target available.
+
+Record source and image digests, toolchain, virtual CPU model, acceleration mode, device configuration and serial trace. Label emulated runs separately from KVM. Neither establishes a physical worst-case execution time. Treat the host and VMM as trusted for this experiment.
