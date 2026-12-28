@@ -1,0 +1,8 @@
+[package]
+name = "attos-hypervisor"
+version = "0.1.0"
+edition = "2021"
+description = "VM lifecycle state machine and QEMU pin records for the AttoOS deterministic hypervisor foundation"
+license = "MIT"
+
+[dependencies]
