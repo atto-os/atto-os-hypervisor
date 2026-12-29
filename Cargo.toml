@@ -6,3 +6,6 @@ description = "VM lifecycle state machine and QEMU pin records for the AttoOS de
 license = "MIT"
 
 [dependencies]
+
+[dev-dependencies]
+attos-conformance = { git = "https://github.com/atto-os/atto-os-conformance", rev = "a7334c847408dc34a9165942457da1e5215d0616" }
